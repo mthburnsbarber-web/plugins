@@ -399,7 +399,7 @@ export function renderSlideInventory(snapshot) {
       ])
       .filter(Boolean)
       .map(oneLine);
-    const preview = texts.join(" / ").slice(0, 180).replace(/\|/g, "\\|");
+    const preview = texts.join(" / ").slice(0, 180).replace(/[\\|]/g, "\\$&");
     lines.push(
       `| ${slide.index + 1} | \`${slide.objectId ?? "missing"}\` | \`${slide.layoutId ?? ""}\` | \`${slide.masterId ?? ""}\` | ${slide.isSkipped ? "yes" : "no"} | ${elements.length} | ${preview} |`,
     );
