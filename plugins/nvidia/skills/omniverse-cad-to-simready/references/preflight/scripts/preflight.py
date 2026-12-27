@@ -1405,6 +1405,12 @@ def _ensure_content_agents_secret_env(world_root: Path) -> Step:
         changed = True
     if changed:
         env_path.parent.mkdir(parents=True, exist_ok=True)
+        # Restrict the file before any key is written, not after.
+        env_path.touch(mode=0o600, exist_ok=True)
+        try:
+            env_path.chmod(0o600)
+        except OSError:
+            pass
         env_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     try:
         env_path.chmod(0o600)

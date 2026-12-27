@@ -316,8 +316,8 @@ function SortIcon({ direction }) {
 
 function markdownCell(value) {
   return text(value)
+    .replace(/[\\|]/g, "\\$&")
     .replace(/\r?\n/g, "<br>")
-    .replace(/\|/g, "\\|")
     .trim();
 }
 
